@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { RootState } from '../../reducers';
+import { Link } from "react-router-dom";
 import {
   shallowEqual,
   useSelector,
@@ -13,14 +14,22 @@ function GrantsList() {
 
   useEffect(() => {
     // load grants
+    console.log("-- loading grants");
     return () => {
       // unload grants
+      console.log("-- unloading grants");
     }
   }, [dispatch]);
 
   return (
     <div>
-      Grants list
+      <ul>
+        <li><Link to="/grants/1">Test Grant 1</Link></li>
+        <li><Link to="/grants/2">Test Grant 2</Link></li>
+        <li><Link to="/grants/2">Test Grant 3</Link></li>
+      </ul>
+
+      <Link to="/">Home</Link>
     </div>
   );
 }
