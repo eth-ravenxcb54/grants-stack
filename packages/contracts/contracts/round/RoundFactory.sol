@@ -2,8 +2,8 @@
 pragma solidity ^0.8.0;
 
 import "./RoundImplementation.sol";
-import "@openzeppelin/contracts/proxy/Clones.sol";
-import "@openzeppelin/contracts/access/Ownable.sol";
+import "@openzeppelin/contracts-upgradeable/proxy/ClonesUpgradeable.sol";
+import "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol";
 
 import "../utils/MetaPtr.sol";
 
@@ -20,7 +20,7 @@ import "../utils/MetaPtr.sol";
  * @dev This contract is Ownable thus supports ownership transfership
  *
  */
-contract RoundFactory is Ownable {
+contract RoundFactory is OwnableUpgradeable {
 
   address public RoundContract;
 
@@ -32,6 +32,12 @@ contract RoundFactory is Ownable {
   /// @notice Emitted when a new Round is created
   event RoundCreated(address indexed roundAddress, address indexed ownedBy);
 
+
+  /// @notice constructor function which ensure deployer is set as owner
+  function initialize() public initializer {
+    __Context_init_unchained();
+    __Ownable_init_unchained();
+  }
 
   // --- Core methods ---
 
@@ -58,7 +64,7 @@ contract RoundFactory is Ownable {
     address _ownedBy
   ) external returns (address) {
 
-    address _clone = Clones.clone(RoundContract);
+    address _clone = ClonesUpgradeable.clone(RoundContract);
 
     RoundImplementation(_clone).initialize(
       _encodedParameters
