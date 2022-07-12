@@ -1,7 +1,8 @@
 import { useEffect } from "react";
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import { shallowEqual, useSelector, useDispatch } from "react-redux";
 import { RootState } from "../../reducers";
+import { roundApplicationPath } from "../../routes";
 
 function Round() {
   const params = useParams();
@@ -27,7 +28,13 @@ function Round() {
     };
   }, [dispatch, props.id]);
 
-  return <div>Round #{props.id}</div>;
+  return (
+    <div>
+      <h4>Round #{props.id}</h4>
+      <p>...</p>
+      <Link to={roundApplicationPath(params.id!)}>Apply to this round</Link>
+    </div>
+  );
 }
 
 export default Round;
